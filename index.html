@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Ôn phỏng vấn PM</title>
+<meta name="claude:search" content="Trang ôn phỏng vấn quản lý dự án (PM, ERP), dạng flashcard song ngữ Anh – Việt có phiên âm IPA. Người học xem từng câu hỏi với chuỗi từ khóa, tự nhớ rồi mở câu trả lời, nghe đọc tiếng Anh, đánh dấu câu đã thuộc và học công thức trả lời câu hỏi tình huống. Giao diện trắng, xanh lá đậm và xanh lá rất nhạt, đơn giản. Interview flashcards, study cards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="locked" content="1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="Ôn PM">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f8f7;--tint:#eaf2ec;--hair:#e4e9e5;--line:#b7c3ba;--deep:#295d3a;--ink:#17231c;--soft:#5e6b63;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:10px;padding:8px 16px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+header,main{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding-block:16px;margin-bottom:20px;position:relative;background:var(--card);box-shadow:0 0 0 100vmax var(--card);clip-path:inset(0 -100vmax)}
+header::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--hair);box-shadow:0 0 0 100vmax var(--hair);clip-path:inset(0 -100vmax)}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:700}
+nav{display:flex;gap:4px;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:4px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;color:inherit;text-decoration:none;font-weight:600}
+nav a[aria-current]{background:var(--deep);color:#fff}
+#prog{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:15px}
+#prog i{display:block;width:120px;height:10px;border-radius:9px;background:var(--hair);overflow:hidden}
+#prog b{display:block;height:100%;background:var(--deep)}
+#local{font-size:14px;color:var(--soft);padding-bottom:12px}
+
+#study{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start;padding-bottom:48px}
+#side{background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:16px;position:sticky;top:16px;max-height:calc(100vh - 32px);display:flex;flex-direction:column;gap:8px}
+#find{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:0 14px;background:#fff}
+#list{overflow-y:auto;margin-inline:-8px;padding-inline:8px}
+#list h2{font-size:16px;padding:16px 8px 0;display:flex;justify-content:space-between;gap:8px}
+#list h3{font-size:14px;font-weight:500;color:var(--soft);padding:8px 8px 2px}
+#list button{display:flex;gap:10px;width:100%;text-align:left;font-size:15px;line-height:1.4;padding:9px 8px}
+#list button:hover{background:var(--bg)}
+#list button[aria-current]{background:var(--tint);color:var(--deep);font-weight:600}
+.dot{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;border:2px solid var(--soft)}
+.ok .dot{background:var(--deep) linear-gradient(#fff,#fff) no-repeat center/8px 3px;border-color:var(--deep)}
+#open{display:none;background:var(--card);border:2px solid var(--line);font-weight:600;width:100%;margin-bottom:12px}
+label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--deep);margin:0}
+
+.bar{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin-bottom:12px}
+.seg{display:flex;background:var(--card);border:1px solid var(--hair);border-radius:12px;padding:4px}
+.seg button{padding:6px 14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff;font-weight:600}
+#card{background:var(--card);border:1px solid var(--hair);border-radius:22px;overflow:hidden}
+.ask{padding:clamp(18px,3vw,32px)}
+.where{font-size:14px;color:var(--soft);margin-bottom:10px}
+.ask h2{font-size:clamp(23px,2.9vw,34px);line-height:1.2;font-weight:700;text-wrap:balance}
+.ipa{font-family:"Noto Sans","Segoe UI",sans-serif;color:var(--deep);font-size:15px}
+.vi{color:var(--soft)}
+.ask .ipa,.ask .vi{margin-top:8px}
+.note{margin-top:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.keys{background:var(--tint);padding:clamp(16px,2.4vw,26px) clamp(18px,3vw,32px)}
+.keys>p{font-size:14px;font-weight:600;margin-bottom:10px}
+.steps{display:flex;flex-wrap:wrap;gap:10px 26px}
+.steps li{position:relative;flex:1 1 142px;max-width:300px;background:var(--card);border-radius:12px;padding:12px 14px;line-height:1.3}
+.steps.arrow li:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;margin-top:-7px;border:7px solid transparent;border-left:10px solid var(--deep);border-right:0}
+.steps b{display:block;font-weight:700}
+.steps span{display:block;font-size:14px;color:var(--soft);margin-top:3px}
+.ans{padding:clamp(10px,2vw,20px) clamp(18px,3vw,32px) 8px}
+.ans li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--hair)}
+.ans li:first-child{border:0}
+.ans li.now{background:linear-gradient(var(--deep),var(--deep)) no-repeat 0 100%/100% 3px}
+.ans .en{font-size:18px;line-height:1.5;font-weight:500}
+.ans .ipa,.ans .vi{margin-top:4px}
+.say{align-self:start;padding:0;width:44px;display:grid;place-items:center;background:var(--tint)}
+.say:hover{background:var(--line)}
+.say svg{width:22px;height:22px;fill:var(--deep)}
+.ask .say{float:right;margin-left:12px}
+.cover{padding:28px clamp(18px,3vw,32px);text-align:center}
+.pri{background:var(--deep);color:#fff;font-weight:600}
+.pri:hover{background:#1f492d}
+.sec{background:var(--card);border:2px solid var(--line);font-weight:600}.sec:hover{background:var(--tint)}
+.foot{display:flex;flex-wrap:wrap;gap:10px;padding:16px clamp(18px,3vw,32px) 24px}
+.foot #know{margin-right:auto}
+#know[aria-pressed=true]{background:var(--tint);color:var(--deep)}
+
+#lock{max-width:420px;margin:8vh auto;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:28px;display:grid;gap:14px}
+#pass{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:0 14px;background:#fff}
+#forms{padding-bottom:48px}
+.lead{background:var(--deep);color:#fff;border-radius:22px;padding:clamp(20px,3vw,34px);margin-bottom:20px}
+.lead h2{font-size:clamp(23px,2.9vw,34px);line-height:1.2;margin-bottom:6px}
+.lead .steps{margin-top:20px;color:var(--ink)}
+.lead .steps b{font-size:19px}
+.lead .steps.arrow li:not(:last-child)::after{border-left-color:#fff}
+.form{background:var(--card);border:1px solid var(--hair);border-radius:18px;padding:clamp(16px,2.4vw,26px);margin-bottom:14px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px 28px}
+.form h3{font-size:20px;line-height:1.25}
+.form .steps li{background:var(--tint)}
+.links{grid-column:2;display:grid}
+.links a{color:inherit;padding:8px 0;min-height:44px;display:flex;gap:10px;align-items:center;font-size:15px;text-decoration-color:var(--line);text-underline-offset:4px}
+.links a:hover{text-decoration-color:var(--deep)}
+@media(max-width:899px){
+ #study{display:block}#open{display:block}
+ #side{display:none;position:static;max-height:70vh;margin-bottom:12px}#side.on{display:flex}
+ .form{grid-template-columns:minmax(0,1fr)}.links{grid-column:1}
+}
+@media(max-width:560px){
+ header{gap:12px}nav{width:100%}nav a{flex:1;justify-content:center;padding:0 8px}
+ #prog{margin:0;width:100%}#prog i{flex:1}
+ .seg{width:100%}.seg button{flex:1;padding:6px}
+ .steps{display:grid;gap:18px}.steps li{max-width:none;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}.steps span{margin:0}
+ .steps.arrow li:not(:last-child)::after{right:auto;left:24px;top:100%;margin:5px 0 0;border:7px solid transparent;border-top:9px solid var(--deep);border-bottom:0}
+ .lead .steps.arrow li:not(:last-child)::after{border-left-color:transparent;border-top-color:#fff}
+ .foot #know{width:100%}.foot button:not(#know){flex:1}
+}
+</style></head><body>
+<header><h1>Ôn phỏng vấn PM</h1>
+<nav aria-label="Phần ôn"><a href="#hoi-dap" id="t1">Hỏi đáp</a><a href="#tinh-huong" id="t2">Tình huống</a></nav>
+<div id="prog"><i><b style="width:0"></b></i><span>Đang tải…</span></div></header>
+<main>
+<p id="local" hidden>Tiến độ đang chỉ lưu trên trình duyệt này.</p>
+<form id="lock" hidden><h2>Nhập mật khẩu để mở</h2><p class="vi">Chỉ cần nhập một lần trên mỗi máy.</p>
+<input id="pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Mật khẩu" required><button class="pri">Mở</button><p id="lockMsg" role="status"></p></form>
+<section id="study">
+ <div><button id="open" aria-expanded="false" aria-controls="side">Chọn câu hỏi</button>
+ <div id="side"><input id="find" type="search" placeholder="Tìm câu hỏi, từ khóa…" aria-label="Tìm câu hỏi">
+ <label><input type="checkbox" id="todo"> Chỉ câu chưa thuộc</label><div id="list"></div></div></div>
+ <div>
+ <div class="bar"><div class="seg" role="group" aria-label="Cách ôn"><button data-m="read">Đọc</button><button data-m="keys">Từ khóa</button><button data-m="test">Tự nhớ</button></div>
+ <label><input type="checkbox" id="showVi"> Tiếng Việt</label><label><input type="checkbox" id="showIpa"> Phiên âm</label><label id="slowL" hidden><input type="checkbox" id="slow"> Đọc chậm</label></div>
+ <article id="card"></article></div>
+</section>
+<section id="forms" hidden></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+const LS='onpv1';let S={cur:'Q01',mode:'read',vi:true,ipa:true,slow:false,todo:false,hide:false,known:{},pend:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(LS)||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch{}};
+let Q=[],F=[],by={},open=false,tts=null,speaking=false,col=null,bare=new Set(),was=null;
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+const say=(i,t)=>tts?`<button class="say" data-say="${i}" aria-label="${t}" title="${t}">${ICON}</button>`:'';
+const steps=k=>`<ol class="steps${k.arrow?' arrow':''}">${k.steps.map(([e,v])=>`<li><b lang="en">${esc(e)}</b>${v&&S.vi?`<span>${esc(v)}</span>`:''}</li>`).join('')}</ol>${k.vi&&S.vi?`<p class="vi">${esc(k.vi)}</p>`:''}`;
+const sub=l=>(S.ipa?`<p class="ipa">/${esc(l[2])}/</p>`:'')+(S.vi?`<p class="vi">${esc(l[1])}</p>`:'');
+
+function shown(){const w=fold($('find').value.trim()).split(/\s+/).filter(Boolean);
+ return Q.filter(q=>(!S.todo||!S.known[q.id])&&w.every(x=>q.text.includes(x)))}
+function prog(){const n=Q.filter(q=>S.known[q.id]).length;
+ $('prog').innerHTML=`<i><b style="width:${n/Q.length*100}%"></b></i><span>Đã thuộc ${n}/${Q.length} câu</span>`}
+function list(){let d,a,h='';const r=shown();
+ for(const q of r){
+  if(q.domain[0]!==d){d=q.domain[0];a=null;const g=Q.filter(x=>x.domain[0]===d);h+=`<h2><span>${esc(q.domain[1])}</span><span>${g.filter(x=>S.known[x.id]).length}/${g.length}</span></h2>`}
+  if(q.area[0]!==a){a=q.area[0];h+=`<h3>${esc(q.area[1])}</h3>`}
+  h+=`<button data-q="${q.id}" class="${S.known[q.id]?'ok':''}"${q.id===S.cur?' aria-current="true"':''}><span class="dot" role="img" aria-label="${S.known[q.id]?'Đã thuộc':'Chưa thuộc'}"></span><span lang="en">${esc(q.q[0])}</span></button>`}
+ $('list').innerHTML=h||'<p style="padding:16px 8px">Không có câu nào khớp.</p>'}
+function reveal(){const e=$('list').querySelector('[aria-current]');if(e)$('list').scrollTop+=e.getBoundingClientRect().top-$('list').getBoundingClientRect().top-90}
+function card(){const q=by[S.cur],full=S.mode==='read'||open,key=full||S.mode==='keys',k=!!S.known[q.id];
+ $('open').textContent=`Chọn câu hỏi (đang ở câu ${Q.indexOf(q)+1}/${Q.length})`;
+ $('card').innerHTML=`<div class="ask">${say('q','Nghe câu hỏi')}<p class="where">${esc(q.id)} · ${esc(q.domain[1])} · ${esc(q.area[1])}</p><h2 lang="en">${esc(q.q[0])}</h2>${sub(q.q)}${q.note?`<p class="note"><b>Lưu ý:</b> ${esc(q.note)}</p>`:''}</div>`
+ +(key?`<div class="keys"><p>Từ khóa cần nhớ</p>${steps(q.key)}</div>`:'')
+ +(full?`<ul class="ans">${q.a.map((l,i)=>`<li data-i="${i}"><div><p class="en" lang="en">${esc(l[0])}</p>${sub(l)}</div>${say(i,'Nghe câu này')}</li>`).join('')}</ul>`
+  :`<div class="cover"><p>${key?'Nhìn từ khóa, nói thành câu trả lời.':'Tự trả lời thành tiếng trước khi mở.'}</p><br><button class="pri" id="show">Hiện câu trả lời</button></div>`)
+ +`<div class="foot"><button id="know" class="pri" aria-pressed="${k}">${k?'Đã thuộc (bấm để bỏ)':'Đánh dấu đã thuộc'}</button>${tts&&full?`<button class="sec" data-say="all">${speaking?'Dừng':'Nghe cả câu trả lời'}</button>`:''}<button class="sec" id="prev">Câu trước</button><button class="sec" id="next">Câu sau</button><button class="sec" id="rand">Ngẫu nhiên</button></div>`}
+function forms(){
+ $('forms').innerHTML=`<div class="lead"><h2>Gặp câu hỏi tình huống: chọn đúng loại, nói theo công thức</h2><p>Quên công thức riêng thì dùng công thức chung này.</p>${steps({arrow:true,steps:[['Identify','Xác định'],['Analyse','Phân tích'],['Take action','Hành động'],['Follow up','Theo dõi']]})}</div>
+ <div class="bar"><label><input type="checkbox" id="hide"${S.hide?' checked':''}> Che công thức để tự nhớ</label></div>`
+ +F.map((f,i)=>`<article class="form"><div><h3 lang="en">${esc(f.type[0])}</h3><p class="vi">${esc(f.type[1])}</p></div><div>${S.hide&&!bare.has(i)?`<button class="sec" data-f="${i}">Hiện công thức (${f.steps.length} ý)</button>`:steps(f)}</div><div class="links">${f.qs.map(x=>`<a href="#${x.toLowerCase()}" lang="en">${esc(by[x].q[0])}</a>`).join('')}</div></article>`).join('')}
+function sync(){for(const b of document.querySelectorAll('[data-m]'))b.setAttribute('aria-pressed',b.dataset.m===S.mode);
+ $('showVi').checked=S.vi;$('showIpa').checked=S.ipa;$('slow').checked=S.slow;$('todo').checked=S.todo}
+function route(){const h=location.hash.slice(1),f=h==='tinh-huong',id=h.toUpperCase();
+ if(by[id]&&id!==S.cur){S.cur=id;open=false;tts?.stop()}
+ save();$('study').hidden=f;$('forms').hidden=!f;
+ $('t1').toggleAttribute('aria-current',!f);$('t2').toggleAttribute('aria-current',f);
+ if(f!==was){was=f;scrollTo(0,0)}
+ if(f)forms();else{list();card();reveal()}}
+function go(id){$('side').classList.remove('on');$('open').setAttribute('aria-expanded',false);
+ if(location.hash==='#'+id.toLowerCase())route();else location.hash=id.toLowerCase();
+ const y=$('card').getBoundingClientRect().top;if(y<0||innerWidth<900)scrollBy(0,y-12)}
+function step(n){const r=shown(),i=r.findIndex(q=>q.id===S.cur);
+ if(!r.length)return;
+ if(i>=0)return go(r[(i+n+r.length)%r.length].id);
+ const p=Q.indexOf(by[S.cur]),nx=n>0?r.find(q=>Q.indexOf(q)>p)||r[0]:r.findLast(q=>Q.indexOf(q)<p)||r.at(-1);go(nx.id)}
+function rand(){const r=shown().filter(q=>q.id!==S.cur);if(r.length)go(r[Math.random()*r.length|0].id)}
+function mark(){const v=!S.known[S.cur];if(v)S.known[S.cur]=true;else delete S.known[S.cur];S.pend[S.cur]=v;save();prog();list();card();$('know').focus();flush()}
+let busy=false;
+async function flush(){if(!col||busy)return;busy=true;
+ try{for(const id of Object.keys(S.pend)){const v=S.pend[id];await col.doc(id).set({known:v});if(S.pend[id]===v)delete S.pend[id];save()}$('local').hidden=true}
+ catch{$('local').hidden=false}
+ busy=false}
+async function talk(w){if(!tts)return;const q=by[S.cur];
+ if(speaking&&w==='all'){tts.stop();return}
+ const o={language:'en',rate:S.slow?.75:1};
+ try{if(w==='all')await tts.speak(q.a.map((l,i)=>({text:l[0],id:String(i)})),o);
+  else await tts.speak([{text:(w==='q'?q.q:q.a[w])[0],id:String(w)}],o)}
+ catch(e){if(e?.code==='not_granted'){tts=null;$('slowL').hidden=true;card()}}}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.q)go(d.q);else if(d.say)talk(d.say);
+ else if(d.m){S.mode=d.m;open=false;save();sync();card()}
+ else if(d.f){bare.add(+d.f);forms()}
+ else if(b.id==='show'){open=true;card();$('know').focus({preventScroll:true})}
+ else if(b.id==='know')mark();else if(b.id==='prev')step(-1);else if(b.id==='next')step(1);else if(b.id==='rand')rand();
+ else if(b.id==='open'){const on=$('side').classList.toggle('on');b.setAttribute('aria-expanded',on);if(on)reveal()}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='hide'){S.hide=t.checked;bare.clear();save();forms();$('hide').focus();return}
+ const k={showVi:'vi',showIpa:'ipa',slow:'slow',todo:'todo'}[t.id];if(!k)return;S[k]=t.checked;save();if(k==='todo')list();else if(k!=='slow')card()});
+$('find').addEventListener('input',()=>Q.length&&list());
+document.addEventListener('keydown',e=>{if(!Q.length||$('study').hidden||e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
+addEventListener('hashchange',()=>Q.length&&route());
+
+// Ngoài Claude (vd. GitHub Pages): đọc bằng giọng tiếng Anh có sẵn của trình duyệt
+function webVoice(){const y=window.speechSynthesis;if(!y)return null;let st=()=>{},ln=()=>{},run=0;
+ y.getVoices();
+ const voice=()=>{const v=y.getVoices(),f=l=>v.find(x=>x.lang.replace('_','-').startsWith(l));return f('en-GB')||f('en-US')||f('en')};
+ return{onState(f){st=f},onLine(f){ln=f},stop(){run++;y.cancel();st({state:'idle'})},
+ async speak(lines,{rate}){const me=++run;y.cancel();st({state:'speaking'});
+  for(const l of lines){if(me!==run)return;ln({id:l.id});
+   await new Promise(ok=>{const u=webVoice.u=new SpeechSynthesisUtterance(l.text),v=voice();if(v)u.voice=v;u.lang=v?.lang||'en-GB';u.rate=rate;u.onend=u.onerror=ok;y.speak(u)})}
+  if(me===run)st({state:'idle'})}}}
+// Bản GitHub: nội dung nằm trong data.enc (AES-GCM, khóa từ mật khẩu qua PBKDF2)
+async function unlock(){
+ const d=await(await fetch('data.enc')).json(),raw=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),PK=LS+'-pass';
+ const dec=async pw=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:raw(d.salt),iterations:d.iter},k,{name:'AES-GCM',length:256},false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw(d.iv)},key,raw(d.data))))};
+ let old=null;try{old=localStorage.getItem(PK)}catch{}
+ if(old)try{return await dec(old)}catch{}
+ $('prog').hidden=$('study').hidden=true;$('lock').hidden=false;
+ return new Promise(ok=>$('lock').addEventListener('submit',async e=>{e.preventDefault();const pw=$('pass').value.trim().toLowerCase();$('lockMsg').textContent='Đang mở…';
+  try{const v=await dec(pw);try{localStorage.setItem(PK,pw)}catch{}$('pass').value='';$('lock').hidden=true;$('prog').hidden=false;ok(v)}
+  catch{$('lockMsg').textContent='Mật khẩu chưa đúng. Hãy thử lại.'}}))}
+async function start(h){
+ try{[Q,F]=document.querySelector('meta[name=locked]')?await unlock():await Promise.all(['qa.json','formulas.json'].map(async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()}))}
+ catch{$('prog').textContent='Không tải được nội dung. Hãy mở lại trang.';return}
+ for(const q of Q){by[q.id]=q;q.text=fold([q.id,...q.q.slice(0,2),...q.domain,...q.area,...q.key.steps.flat()].join(' '))}
+ if(!by[S.cur])S.cur=Q[0].id;
+ if(h?.find)$('find').value=h.find;if(h?.open)open=true;
+ sync();prog();route();
+ const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(n==='tts'?webVoice():null);
+ use('tts').then(t=>{if(!t)return;tts=t;$('slowL').hidden=false;
+  t.onState(({state})=>{const s=state==='speaking';if(s!==speaking){speaking=s;const b=document.querySelector('[data-say=all]');if(b)b.textContent=s?'Dừng':'Nghe cả câu trả lời'}
+   if(!s)document.querySelector('.now')?.classList.remove('now')});
+  t.onLine(({id})=>{document.querySelector('.now')?.classList.remove('now');document.querySelector(`.ans li[data-i="${id}"]`)?.classList.add('now')});
+  card()});
+ const [db,user]=await Promise.all([use('db'),use('user')]);const id=db&&user?await user.id():null;
+ if(!id){$('local').hidden=false;return}
+ col=db.collection('data/users/'+id);let first=true;
+ col.onSnapshot(s=>{if(s.metadata?.fromCache)return;const k={};
+  s.docs.forEach(d=>{if(d.data().known)k[d.id]=true});
+  for(const i in S.pend)if(S.pend[i])k[i]=true;else delete k[i];
+  const same=JSON.stringify(Object.keys(k).sort())===JSON.stringify(Object.keys(S.known).sort());
+  S.known=k;save();if(!same){prog();if(!$('study').hidden){list();card()}}
+  if(first){first=false;flush()}},()=>{$('local').hidden=false})}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({find:$('find').value,open}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
